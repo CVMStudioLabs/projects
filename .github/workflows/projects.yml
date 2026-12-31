@@ -1,0 +1,34 @@
+name: Episode downloads
+on: [pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 test_package.py
+      - uses: actions/checkout@v4
+        with:
+          repository: CVMStudioLabs/cvm
+          ref: 1db099f40aff915b4f8e3a47e78a48fc5080dd1b
+          path: build/cvm
+          persist-credentials: false
+      - name: Build host USB fixture and extract verified Studio tools
+        run: |
+          cmake -S build/cvm -B build/host -DBUILD_TESTING=ON
+          cmake --build build/host --target pico_peer --parallel 4
+          cd build
+          file=CVMStudio-0.1.20-linux-x86_64.AppImage
+          curl --fail --location --retry 3 -o "$file" "https://github.com/CVMStudioLabs/cvm/releases/download/v0.1.20/$file"
+          echo "98b39fa0a95c697c90b01d82aaa890d12d5aab402bb621067e8b1db69df4f143  $file" | sha256sum -c -
+          chmod +x "$file"
+          "./$file" --appimage-extract >/dev/null
+      - name: Exercise both languages from the viewer ZIP
+        run: |
+          python3 package.py 005-thermometer
+          unzip -q build/005-thermometer-v*/CVM-*.zip -d build/viewer
+          PYTHONPATH="$PWD/build/squashfs-root/sdk/bin" timeout 60 python3 tests/thermometer.py build/viewer/CVM-* build/cvm/bin/pico_peer

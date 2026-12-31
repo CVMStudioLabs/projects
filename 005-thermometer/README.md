@@ -1,0 +1,60 @@
+# 005 • Pico 2 thermometer
+
+[Project page](https://cvmstudio.org/projects/005-thermometer/) · [Printable quick start](README.pdf) · [Parts](hardware/parts-list.csv)
+
+Start with USB power. The two Studio projects read a real AHT30 and show
+temperature and humidity on a 128 × 64 SSD1306. The enclosure, video and
+automatic battery shutdown are still in development. No 3D files are included.
+
+1. Install [CVM Studio v0.1.20](https://github.com/CVMStudioLabs/cvm/releases/tag/v0.1.20)
+   and extract the entire project ZIP to a writable folder.
+2. With power disconnected, connect both 3.3 V compatible breakouts in parallel
+   to Pico 2 pin 36 (3V3 OUT), pin 8 (GND), pin 6 (GP4 SDA) and pin 7 (GP5 SCL).
+   Check the signal names on each breakout. This project uses 0x38 and 0x3D.
+   For 0x3C change the OLED address in Project settings.
+3. The original Studio v0.1.20 monitor lacks AHT30 support. If your Pico 2
+   monitor already reports SLEEP1 in INFO and 38 in DEVICES, keep it.
+   Otherwise back up existing work first. The next step replaces the firmware.
+   Use the project UF2, not the monitor exported by v0.1.20.
+4. On the non-wireless Pico 2, unplug USB and remove any external supply.
+   Hold BOOTSEL while reconnecting a USB data cable, then release. Copy **one**
+   file from firmware to RP2350. Use cvmmon-pico2-riscv.uf2 for Hazard3
+   or cvmmon-pico2-arm.uf2 for Cortex-M33. Wait for the drive to disappear.
+5. In Studio select **Project → Open project** and choose software/C/project.json
+   or software/BASIC/project.json. Select **Pico 2 (Hardware)** from Target,
+   then Debug build type and Run. Choose the board port. Studio remembers
+   the USB selection locally. The simulator has no AHT30 model.
+6. Compare Console with the OLED. Expect Fahrenheit and % RH every 2–3 seconds.
+   After five bright readings, the display dims and pauses about ten seconds
+   between updates. Warm the sensor briefly to see a change. Stop ends the
+   RAM run. The OLED can retain a frozen frame. Rebuild after editing.
+7. For Celsius remove AHT30_FAHRENHEIT=1 from C build definitions or
+   set fahrenheit = 0 in main.bas. Remove AHT30_ECO=1 or set eco = 0 for
+   normal brightness. BASIC calls the included C driver for I²C and CRC.
+   The C build optionally accepts AHT30_STATUS=1 for a reading counter.
+
+If the screen stays blank check the display controller and address. If
+the display initializes but the sensor fails, check the monitor and wiring
+with power disconnected. AHT30 error 2 indicates no response, 3 a rejected
+operation, 4 a timeout and 6 a checksum error. Studio's built-in TMP102
+thermometer is a different project.
+
+## Optional power circuit
+
+The [Rev D latch](hardware/schematic.pdf) is a breadboard design. Validate
+with the dummy load before wiring the Pico. The SPICE archive retains the
+Rev C label because its model already omitted the fuse. The circuit has
+no automatic timeout in this software. Leave the latch out of the USB build.
+Never apply battery voltage to 3V3 or GPIO.
+
+## Scope and provenance
+
+The USB C design was demonstrated on Hazard3. The packaged C and BASIC
+projects were tested with the v0.1.20 Linux tools and a simulated USB peer.
+Arm firmware is build-checked. No battery-life claim is made.
+Project code and monitor firmware derive from
+[CVM commit 1db099f](https://github.com/CVMStudioLabs/cvm/tree/1db099f40aff915b4f8e3a47e78a48fc5080dd1b).
+The UF2s and third-party notices come from the corresponding
+[firmware CI build](https://github.com/CVMStudioLabs/cvm/actions/runs/53038765137).
+See [build instructions](https://github.com/CVMStudioLabs/cvm/blob/1db099f40aff915b4f8e3a47e78a48fc5080dd1b/docs/pico2.md),
+the MIT license and firmware/pico2-notices.txt.
