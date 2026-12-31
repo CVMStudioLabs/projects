@@ -1,0 +1,7 @@
+build/
+.cvmstudio/
+__pycache__/
+*.pyc
+*.cvm
+*.cvo
+.DS_Store

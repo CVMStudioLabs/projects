@@ -1,0 +1,30 @@
+{
+  "version": "0.1.0",
+  "files": [
+    "README.md",
+    "README.pdf",
+    "firmware/cvmmon-pico2-arm.uf2",
+    "firmware/cvmmon-pico2-riscv.uf2",
+    "firmware/pico2-notices.txt",
+    "hardware/latch-simulation.zip",
+    "hardware/parts-list.csv",
+    "hardware/schematic.pdf",
+    "hardware/schematic.png",
+    "project-qr.png",
+    "software/BASIC/aht30.c",
+    "software/BASIC/aht30.h",
+    "software/BASIC/main.bas",
+    "software/BASIC/project.json",
+    "software/C/aht30.c",
+    "software/C/aht30.h",
+    "software/C/main.c",
+    "software/C/project.json"
+  ],
+  "individual": [
+    "README.pdf",
+    "hardware/schematic.pdf",
+    "hardware/parts-list.csv",
+    "hardware/latch-simulation.zip",
+    "project-qr.png"
+  ]
+}
