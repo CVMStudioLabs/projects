@@ -6,8 +6,9 @@ permanent address, and each download has its own version independent of Studio.
 | Episode | Project | Build |
 | --- | --- | --- |
 | 005 | [Pico 2 thermometer](https://cvmstudio.org/projects/005-thermometer/) | [C and BASIC sources](005-thermometer/) · [All downloads](https://github.com/CVMStudioLabs/projects/releases) |
+| 006 | [Thermometer power management](https://cvmstudio.org/projects/006-power-management/) | [Latch, dedicated firmware and optional A1 board](006-power-management/) |
 
-The thermometer is a USB-powered prototype. Its optional battery latch
+Start on USB, then hold the button to read on batteries. The four-transistor latch
 is a separate experiment. Read the [guide](005-thermometer/README.md)
 before flashing a board. Use the named viewer ZIP in Releases. GitHub's
 automatic source archives contain the whole repository.
@@ -27,6 +28,7 @@ checkout of the reviewed main commit.
 ```sh
 python3 test_package.py
 python3 package.py 005-thermometer
+python3 package.py 006-power-management
 ```
 
 Each tag has a fresh output directory. Inspect the ZIP and checksum. CI
@@ -37,12 +39,12 @@ for the corresponding local commands.
 ## Publishing a version
 
 Bump the episode version for any change to a published download. For
-example, publish the first prototype with the commands below, replacing the
+example, publish the hold-to-read prototype with the commands below, replacing the
 tag and title for subsequent versions. Omit --prerelease for a final project.
 
 ```sh
-tag=005-thermometer-v0.1.0
-gh release create "$tag" build/"$tag"/* --target "$(git rev-parse HEAD)" --draft --prerelease --title "005 • Pico 2 thermometer v0.1.0" --notes-file 005-thermometer/README.md
+tag=005-thermometer-v0.2.0
+gh release create "$tag" build/"$tag"/* --target "$(git rev-parse HEAD)" --draft --prerelease --title "005 • Pico 2 thermometer v0.2.0" --notes-file 005-thermometer/README.md
 gh release edit "$tag" --draft=false
 ```
 

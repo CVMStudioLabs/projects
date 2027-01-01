@@ -1,0 +1,20 @@
+Request for quotation | CVM thermometer power board A1 | prototype
+
+Please quote 5, 10, 25 and 100 bare boards, one design, individually
+routed. Include electrical test, setup/tooling, lead time and freight
+separately. No assembly, stencil, components or customer panelization.
+
+Finished rectangular outline   66.04 x 45.72 mm (2.600 x 1.800 inches)
+Material and thickness         FR-4, standard Tg, 1.6 mm
+Layers and copper              2 layers, 1 oz copper on each side
+Finish                         Lead-free HASL
+Solder mask                    Green on both sides
+Legend                         White on component side only
+Minimum trace / design gap     0.32 mm / 0.20 mm
+Plated component holes         59 total, 0.90 / 1.00 / 1.25 mm
+Non-plated mounting holes      4 x 3.20 mm, centers 3.81 mm from each edge
+Mounting center distances      58.42 x 38.10 mm
+Impedance, slots, vias         None
+Outline                        Route along Edge.Cuts centerline
+Files                          Gerber X2, metric Excellon PTH and NPTH
+Review                         Quote only. Await prototype approval before production.

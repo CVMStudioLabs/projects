@@ -3,8 +3,9 @@
 [Project page](https://cvmstudio.org/projects/005-thermometer/) · [Printable quick start](README.pdf) · [Parts](hardware/parts-list.csv)
 
 Start with USB power. The two Studio projects read a real AHT30 and show
-temperature and humidity on a 128 × 64 SSD1306. The enclosure, video and
-automatic battery shutdown are still in development. No 3D files are included.
+temperature and humidity on a 128 × 64 SSD1306. Use USB to test it, then hold a button
+to take a reading from three AA cells. Release to turn off on batteries.
+No latch, extra GPIO connections or enclosure files are needed.
 
 1. Install [CVM Studio v0.1.20](https://github.com/CVMStudioLabs/cvm/releases/tag/v0.1.20)
    and extract the entire project ZIP to a writable folder.
@@ -39,19 +40,34 @@ with power disconnected. AHT30 error 2 indicates no response, 3 a rejected
 operation, 4 a timeout and 6 a checksum error. Studio's built-in TMP102
 thermometer is a different project.
 
-## Optional power circuit
+## Make it portable on a breadboard
 
-The [Rev D latch](hardware/schematic.pdf) is a breadboard design. Validate
-with the dummy load before wiring the Pico. The SPICE archive retains the
-Rev C label because its model already omitted the fuse. The circuit has
-no automatic timeout in this software. Leave the latch out of the USB build.
-Never apply battery voltage to 3V3 or GPIO.
+1. Stop the RAM run. Choose **Build → Install application…**, give it a short
+   name such as therm, check **Run automatically at startup** and review any
+   replacement before installing. Under **Build → Manage installed applications…**
+   choose **Verify** and check for Automatic and a matching build. Run alone
+   does not survive a power cycle.
+2. Unplug USB. With the cells out, wire the [simple switch](hardware/schematic.pdf).
+   Connect the three-AA alkaline holder positive to a normally open momentary
+   button, then to the plain end of a 1N5819. Its banded end goes to VSYS
+   (physical 39). Holder negative goes to GND (38). Leave VBUS (40) unused.
+   Never connect the cells to 3V3 or GPIO.
+3. Before connecting the Pico, check polarity at the output with a meter.
+   Remove the cells before changing connections. The Pico 2 accepts 1.8–5.5 V
+   at VSYS. Stop if the board resets, parts heat up or voltage is out of range.
+4. Fit the cells with USB disconnected. Hold the button through the roughly
+   three-second startup wait and first measurement. **Keep holding to read.**
+   Releasing the button cuts power. USB can keep the display running.
+
+For hands-free operation see [Episode 006](https://cvmstudio.org/projects/006-power-management/).
+Remove the direct switch path before fitting its latch. For the optional A1 PCB use the two 005 jumper positions shown in the 006 board guide. Keep this monitor
+if you are building only Episode 005.
 
 ## Scope and provenance
 
 The USB C design was demonstrated on Hazard3. The packaged C and BASIC
 projects were tested with the v0.1.20 Linux tools and a simulated USB peer.
-Arm firmware is build-checked. No battery-life claim is made.
+Arm firmware is build-checked. The battery wiring awaits physical validation. No battery-life claim is made.
 Project code and monitor firmware derive from
 [CVM commit 1db099f](https://github.com/CVMStudioLabs/cvm/tree/1db099f40aff915b4f8e3a47e78a48fc5080dd1b).
 The UF2s and third-party notices come from the corresponding

@@ -1,12 +1,11 @@
 {
-  "version": "0.1.0",
+  "version": "0.2.0",
   "files": [
     "README.md",
     "README.pdf",
     "firmware/cvmmon-pico2-arm.uf2",
     "firmware/cvmmon-pico2-riscv.uf2",
     "firmware/pico2-notices.txt",
-    "hardware/latch-simulation.zip",
     "hardware/parts-list.csv",
     "hardware/schematic.pdf",
     "hardware/schematic.png",
@@ -24,7 +23,6 @@
     "README.pdf",
     "hardware/schematic.pdf",
     "hardware/parts-list.csv",
-    "hardware/latch-simulation.zip",
     "project-qr.png"
   ]
 }

@@ -9,7 +9,7 @@ from zipfile import ZipFile, ZipInfo
 ROOT = Path(__file__).resolve().parent
 REPO = 'https://github.com/CVMStudioLabs/projects'
 TYPES = {'.md', '.pdf', '.png', '.csv', '.c', '.bas', '.json', '.h', '.txt',
-         '.uf2', '.zip', '.stl', '.step', '.3mf', '.scad', '.kicad_sch', '.cir'}
+         '.uf2', '.zip', '.stl', '.step', '.3mf', '.scad', '.kicad_pcb', '.kicad_sch', '.cir'}
 
 
 def files(folder, names):
@@ -17,7 +17,7 @@ def files(folder, names):
     result = {}
     for name in names:
         path = folder / name
-        if (not re.fullmatch(r'[A-Za-z0-9_-]+(?:/[A-Za-z0-9_-]+)*[.][A-Za-z0-9]+', name)
+        if (not re.fullmatch(r'[A-Za-z0-9_-]+(?:/[A-Za-z0-9_-]+)*[.][A-Za-z0-9_]+', name)
                 or path.suffix.lower() not in TYPES or not path.is_file()
                 or path.resolve() != path or name.lower() in result):
             raise ValueError(name)

@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "language": "basic",
+  "board": "sim-pico2",
+  "source": "main.bas",
+  "build_type": "Debug",
+  "build": {
+    "sources": [
+      "aht30.c"
+    ],
+    "headers": [
+      "aht30.h"
+    ],
+    "libraries": [
+      "peripherals",
+      "guest"
+    ]
+  },
+  "devices": {
+    "ssd1306": "0.1.0"
+  },
+  "oled_address": 61,
+  "requires": [
+    "CVM_I2C_SEND",
+    "CVM_I2C_RECEIVE",
+    "CVM_DELAY_MS"
+  ],
+  "pins": [],
+  "trace": null
+}
