@@ -10,7 +10,12 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - run: python3 test_package.py
+      - name: Check packages, circuit wiring and timer behavior
+        run: |
+          python3 test_package.py
+          python3 tests/layout.py
+          cc -std=c99 -Wall -Werror tests/power.c -o "$RUNNER_TEMP/power"
+          "$RUNNER_TEMP/power"
       - uses: actions/checkout@v4
         with:
           repository: CVMStudioLabs/cvm
@@ -29,6 +34,8 @@ jobs:
           "./$file" --appimage-extract >/dev/null
       - name: Exercise both languages from the viewer ZIP
         run: |
-          python3 package.py 005-thermometer
-          unzip -q build/005-thermometer-v*/CVM-*.zip -d build/viewer
-          PYTHONPATH="$PWD/build/squashfs-root/sdk/bin" timeout 60 python3 tests/thermometer.py build/viewer/CVM-* build/cvm/bin/pico_peer
+          for kit in 005-thermometer 006-power-management; do
+            python3 package.py "$kit"
+            unzip -q build/"$kit"-v*/CVM-*.zip -d build/viewer
+            PYTHONPATH="$PWD/build/squashfs-root/sdk/bin" timeout 60 python3 tests/thermometer.py build/viewer/CVM-"$kit"-* build/cvm/bin/pico_peer
+          done

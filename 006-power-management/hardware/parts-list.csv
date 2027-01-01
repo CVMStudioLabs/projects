@@ -1,0 +1,31 @@
+Stage,Reference,Quantity,Part,Notes
+Base,U1,1,Raspberry Pi Pico 2,Non-wireless with headers
+Base,U2,1,AHT30 breakout,3.3 V compatible I2C address 0x38
+Base,U3,1,128x64 SSD1306 OLED,3.3 V compatible I2C address 0x3D
+Base,,1,USB data cable,Micro USB at Pico
+Base,,1,Breadboard and jumpers,Connect both modules in parallel
+Latch,BT1,1,3 AA holder,Three alkaline cells in series
+Latch,SW1,1,Normally open momentary button,SPST
+Latch,Q1,1,S8550 PNP,Check lead order and rating
+Latch,Q2 Q3 Q4,3,2N3904 NPN,Check lead order
+Latch,D1,1,1N5819 Schottky,Band to VSYS
+Latch,C1,1,10 uF electrolytic,10 V or higher
+Latch,C2,1,100 nF ceramic,10 V or higher
+Latch,R1 R4 R9 R10,4,10 kohm,Quarter watt
+Latch,R3 R5 R11,3,2.2 kohm,Quarter watt
+Latch,R2,1,680 ohm,Quarter watt
+Latch,R6,1,1 kohm,Quarter watt
+Latch,R7,1,4.7 kohm,Quarter watt
+Latch,R8,1,47 kohm,Quarter watt
+Latch,R12,1,10 ohm,Pulse rated
+Bench only,,1,100 ohm dummy load,At least half watt
+Bench only,,1,Multimeter,Check supply voltage and continuity
+Bench only,,1,Removable jumper,Manual HOLD to GND test
+Optional perfboard,,1,Isolated pad perfboard,Choose after breadboard validation
+Optional perfboard,,1,Hookup wire and insulated connectors,Provide strain relief
+Optional perfboard,,1,Headers and test pins,Allow removal of Pico and access to test nodes
+Optional PCB,A1,1,Power daughterboard,Prototype to validate
+Optional PCB,J1 J2 J4,3,1x2 header,2.54 mm
+Optional PCB,J3,1,1x5 header,2.54 mm
+Optional PCB,JP1,1,2x3 header,2.54 mm
+Optional PCB,JP1,2,2.54 mm shunt,One vertical shunt per column

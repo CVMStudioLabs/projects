@@ -43,6 +43,7 @@ def check(folder, peer):
         data = monitor_image(folder/'firmware', '0.1.20', cpu)
         payload = b''.join(data[i+32:i+288] for i in range(0, len(data), 512))
         assert b'SLEEP1' in payload and b'allowed=48,3c,3d,38' in payload
+        assert (b"Episode 006 latch GP14/GP15" in payload) == folder.name.startswith("CVM-006-")
     with tempfile.TemporaryDirectory() as tmp:
         for language in ('C', 'BASIC'):
             root = Path(tmp)/language

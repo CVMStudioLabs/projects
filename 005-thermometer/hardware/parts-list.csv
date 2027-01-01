@@ -6,16 +6,5 @@ USB,,1,USB data cable,Micro USB at Pico
 USB,,1,Breadboard and jumpers,Connect both modules in parallel
 Optional prototype,BT1,1,3 AA holder,Three alkaline cells in series
 Optional prototype,SW1,1,Normally open momentary button,SPST
-Optional prototype,Q1,1,S8550 PNP,Check lead order and rating
-Optional prototype,Q2 Q3 Q4,3,2N3904 NPN,Check lead order
 Optional prototype,D1,1,1N5819 Schottky,Band to VSYS
-Optional prototype,C1,1,10 uF electrolytic,10 V or higher
-Optional prototype,C2,1,100 nF ceramic,10 V or higher
-Optional prototype,R1 R4 R9 R10,4,10 kohm,Quarter watt
-Optional prototype,R3 R5 R11,3,2.2 kohm,Quarter watt
-Optional prototype,R2,1,680 ohm,Quarter watt
-Optional prototype,R6,1,1 kohm,Quarter watt
-Optional prototype,R7,1,4.7 kohm,Quarter watt
-Optional prototype,R8,1,47 kohm,Quarter watt
-Optional prototype,R12,1,10 ohm,Pulse rated
-Bench only,,1,100 ohm dummy load,At least half watt
+Bench,,1,Multimeter,Check polarity before connecting Pico
